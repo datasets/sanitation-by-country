@@ -18,14 +18,14 @@ Both files include the world, seven regions and four income groups; the `type` c
 
 ## Caveats
 
-- **These are estimates.** WHO and UNICEF [fit a straight line](https://washdata.org/topics/methods/estimation-methods) through each country's surveys and censuses. The lines show the long trend, not what happened in a given year.
+- **These are estimates.** WHO and UNICEF [fit a straight line](https://washdata.org/topics/methods/estimation-methods) through each country's surveys and censuses. They show the long trend, not what happened in a given year.
 - **India's progress is disputed.** Not everyone with a toilet uses it. [Researchers who revisited villages](https://docs.iza.org/dp12065.pdf) in four northern states in 2018 estimated that 44% of people there still went outdoors, including about 23% of those with a toilet at home. The figure here for that year is 31%, but it covers the whole of rural India.
 - **Some countries stop early.** Thirty have no open defecation figure for 2024. Eritrea's last, for 2016, was 67%.
-- **Urban and rural figures do not always average to the national one** if you weight them by the World Bank's urban and rural populations. Nepal's are furthest out.
+- **Urban and rural figures do not always average to the national one** if you weight them by the World Bank's populations.
 
 ## Source and licence
 
-The estimates are made by the [WHO/UNICEF Joint Monitoring Programme](https://washdata.org) (JMP). We take them from the World Bank, which republishes them in its [World Development Indicators](https://data.worldbank.org/indicator/SH.STA.ODFC.ZS) under the [Creative Commons Attribution 4.0 licence](https://datacatalog.worldbank.org/public-licenses#cc-by) (CC BY 4.0). Credit the World Bank and WHO/UNICEF JMP.
+WHO and UNICEF's [Joint Monitoring Programme](https://washdata.org) (JMP) makes the estimates. We take them from the World Bank, which licenses them in its [World Development Indicators](https://data.worldbank.org/indicator/SH.STA.ODFC.ZS) under [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by). Credit the World Bank and WHO/UNICEF JMP.
 
 ## Upkeep
 
