@@ -1,0 +1,644 @@
+{
+  "name": "sanitation-by-country",
+  "title": "Sanitation and Open Defecation by Country",
+  "description": "In 2000 almost three in four people in India used no toilet and went outdoors; by 2024 it was about one in 15, about 680 million fewer people. Share of people using no toilet, basic or safely managed sanitation by country, urban and rural, every year since 2000.",
+  "keywords": [
+    "sanitation by country",
+    "open defecation by country",
+    "open defecation india",
+    "access to toilets by country",
+    "people without toilets",
+    "safely managed sanitation",
+    "basic sanitation statistics",
+    "sdg 6.2"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://datacatalog.worldbank.org/public-licenses#cc-by"
+    }
+  ],
+  "sources": [
+    {
+      "title": "World Bank, World Development Indicators: People practicing open defecation, and at least basic and safely managed sanitation",
+      "path": "https://data.worldbank.org/indicator/SH.STA.ODFC.ZS"
+    },
+    {
+      "title": "WHO/UNICEF Joint Monitoring Programme for Water Supply, Sanitation and Hygiene (producer of the estimates)",
+      "path": "https://washdata.org"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "maxLagDays": 800,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "sanitation": {
+          "key": [
+            "code",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0.03,
+          "minRows": 5300
+        },
+        "sanitation-urban-rural": {
+          "key": [
+            "code",
+            "area",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0.03,
+          "minRows": 9000
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "sanitation",
+      "path": "data/sanitation.csv",
+      "title": "Sanitation by country, region and income group every year since 2000",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "code",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "code",
+            "type": "string",
+            "description": "Three-letter code: ISO 3166 for countries and territories, World Bank codes for the world, regions and income groups."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name of the country, territory or group, as the World Bank writes it."
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Country (including territories), Region, Income group or World. Filter on this before adding or ranking rows.",
+            "constraints": {
+              "enum": [
+                "World",
+                "Region",
+                "Income group",
+                "Country"
+              ]
+            }
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "World Bank region of the country. Blank for groups."
+          },
+          {
+            "name": "income_group",
+            "type": "string",
+            "description": "World Bank income group of the country today, not in the year of the row. Blank for groups."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year the estimate is for."
+          },
+          {
+            "name": "open_defecation_percent",
+            "type": "number",
+            "description": "People who use no toilet and go outdoors (open defecation), as a percentage of the people in the area. Blank where there is no estimate.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "at_least_basic_percent",
+            "type": "number",
+            "description": "People using at least a basic toilet: one that keeps waste away from contact with people and is not shared with other households. Includes everyone counted as safely managed.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "safely_managed_percent",
+            "type": "number",
+            "description": "People using a basic toilet whose waste is also safely treated or disposed of. Blank for about a third of countries, which have no estimate.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Population that year, from the World Bank."
+          },
+          {
+            "name": "open_defecation_people",
+            "type": "integer",
+            "description": "Number of people using no toilet: the percentage times the population, rounded to the nearest 100. Calculated by DataHub."
+          }
+        ]
+      }
+    },
+    {
+      "name": "sanitation-urban-rural",
+      "path": "data/sanitation-urban-rural.csv",
+      "title": "Sanitation in towns and in the countryside, by country, every year since 2000",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "code",
+          "area",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "code",
+            "type": "string",
+            "description": "Three-letter code: ISO 3166 for countries and territories, World Bank codes for the world, regions and income groups."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name of the country, territory or group, as the World Bank writes it."
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Country (including territories), Region, Income group or World. Filter on this before adding or ranking rows.",
+            "constraints": {
+              "enum": [
+                "World",
+                "Region",
+                "Income group",
+                "Country"
+              ]
+            }
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Urban or Rural. The percentages are of the people living in that area.",
+            "constraints": {
+              "enum": [
+                "Urban",
+                "Rural"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year the estimate is for."
+          },
+          {
+            "name": "open_defecation_percent",
+            "type": "number",
+            "description": "People who use no toilet and go outdoors (open defecation), as a percentage of the people in the area. Blank where there is no estimate.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "at_least_basic_percent",
+            "type": "number",
+            "description": "People using at least a basic toilet: one that keeps waste away from contact with people and is not shared with other households. Includes everyone counted as safely managed.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "safely_managed_percent",
+            "type": "number",
+            "description": "People using a basic toilet whose waste is also safely treated or disposed of. Blank for about a third of countries, which have no estimate.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "india-no-toilet",
+      "title": "India went from 73% of people using no toilet in 2000 to 7% in 2024",
+      "description": "Share of people who use no toilet and go outdoors. In Niger it is still two in three.",
+      "resources": [
+        "sanitation"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": {
+              "field": "name",
+              "oneOf": [
+                "India",
+                "Nigeria",
+                "Niger",
+                "World"
+              ]
+            }
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "datum.open_defecation_percent == null || datum.open_defecation_percent === '' ? null : toNumber(datum.open_defecation_percent)",
+            "as": "pct"
+          },
+          {
+            "calculate": "datum.open_defecation_people == null || datum.open_defecation_people === '' ? null : toNumber(datum.open_defecation_people)",
+            "as": "n"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.name + ' ' + round(datum.pct) + '%'",
+            "as": "label"
+          },
+          {
+            "calculate": "datum.n / 1e6",
+            "as": "m"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": "Year",
+              "format": "d",
+              "tickMinStep": 1,
+              "tickCount": 6,
+              "grid": false
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          },
+          "y": {
+            "field": "pct",
+            "type": "quantitative",
+            "axis": {
+              "title": "People using no toilet (% of population)",
+              "tickCount": 5
+            },
+            "scale": {
+              "domain": [
+                0,
+                100
+              ]
+            }
+          }
+        },
+        "padding": {
+          "left": 5,
+          "top": 10,
+          "bottom": 5,
+          "right": 80
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line"
+            },
+            "encoding": {
+              "detail": {
+                "field": "name"
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.name == 'India'",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "strokeWidth": {
+                "condition": {
+                  "test": "datum.name == 'India'",
+                  "value": 3
+                },
+                "value": 1.8
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last && datum.name == 'India'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "dy": -5,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last && datum.name == 'Nigeria'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "dy": 0,
+              "fontSize": 13,
+              "fontWeight": 400,
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last && datum.name == 'Niger'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "dy": 0,
+              "fontSize": 13,
+              "fontWeight": 400,
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last && datum.name == 'World'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "dy": 8,
+              "fontSize": 13,
+              "fontWeight": 400,
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2000 && datum.name == 'India'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 30,
+              "dy": 2,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "opacity": 0,
+              "size": 200
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "name",
+                  "title": "Place"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "pct",
+                  "title": "Using no toilet (%)",
+                  "format": ".1f"
+                },
+                {
+                  "field": "m",
+                  "title": "People (millions)",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "highest-share",
+      "title": "In Niger, South Sudan and Chad, over 60% of people still use no toilet",
+      "description": "The ten highest shares among countries with a figure for 2024.",
+      "resources": [
+        "sanitation"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "filter": "datum.type == 'Country'"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "datum.open_defecation_percent == null || datum.open_defecation_percent === '' ? null : toNumber(datum.open_defecation_percent)",
+            "as": "pct"
+          },
+          {
+            "calculate": "datum.open_defecation_people == null || datum.open_defecation_people === '' ? null : toNumber(datum.open_defecation_people)",
+            "as": "n"
+          },
+          {
+            "filter": "datum.pct != null"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum.yr == datum.last"
+          },
+          {
+            "window": [
+              {
+                "op": "rank",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "pct",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 10"
+          },
+          {
+            "calculate": "round(datum.pct) + '%'",
+            "as": "label"
+          },
+          {
+            "calculate": "datum.n / 1e6",
+            "as": "m"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "name",
+            "type": "nominal",
+            "sort": {
+              "field": "pct",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "title": null,
+              "labelFontSize": 12,
+              "labelLimit": 200,
+              "ticks": false,
+              "domain": false
+            }
+          },
+          "x": {
+            "field": "pct",
+            "type": "quantitative",
+            "axis": {
+              "title": "People using no toilet (% of population)",
+              "tickCount": 5
+            },
+            "scale": {
+              "domain": [
+                0,
+                80
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.pct > 60",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "name",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "pct",
+                  "title": "Using no toilet (%)",
+                  "format": ".1f"
+                },
+                {
+                  "field": "m",
+                  "title": "People (millions)",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
